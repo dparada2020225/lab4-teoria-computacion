@@ -1,56 +1,47 @@
-# Laboratorio 4 — Teoría de la Computación
+# Ejercicio 2 — Lema de Bombeo
 
-Construcción de un AFN a partir de una expresión regular mediante el **algoritmo de Thompson**, dibujo del autómata y simulación para reconocer cadenas.
+> Rama `ejercicio2` · [Volver a `main`](https://github.com/dparada2020225/lab4-teoria-computacion/tree/main) · [Ir a `ejercicio1`](https://github.com/dparada2020225/lab4-teoria-computacion/tree/ejercicio1)
 
-## 🎥 Video
+**Problema 2 (25%):** utilizar el **Lema de Bombeo** (*Pumping Lemma*) para demostrar que el siguiente lenguaje no es regular:
 
-▶️ **[Ver video de demostración](PEGAR_AQUI_EL_LINK_DE_YOUTUBE)**
+$$A = \{\, yy \mid y \in \{0,1\}^* \,\}$$
 
-## Descripción
+tomando como cadena $S = 0^P 1 0^P 1$, donde $P$ es la longitud de bombeo.
 
-El programa lee un archivo de texto (`expresiones.txt`) donde cada línea es una expresión regular. Por cada expresión `r`:
+## Archivos
 
-1. Se tokeniza y se convierte a notación postfix (shunting yard) para construir el **árbol de sintaxis**.
-2. Se aplica el **algoritmo de Thompson** sobre el árbol para obtener el AFN con transiciones ε.
-3. Se genera y muestra en pantalla una **imagen del AFN** (carpeta `salidas/`) señalando el estado inicial (azul), los estados adicionales, el estado de aceptación (verde, doble círculo) y las transiciones con sus símbolos.
-4. Se **simula el AFN** con las cadenas `w` que el usuario ingrese: imprime `sí` si `w ∈ L(r)` y `no` en caso contrario.
+- [`ejercicio 2 lab 4.pdf`](./ejercicio%202%20lab%204.pdf) — demostración desarrollada a mano (con los casos trabajados sobre $P = 4$).
 
-Operadores soportados: `|` (unión), concatenación implícita, `*` (cerradura de Kleene), `+` (cerradura positiva), `?` (opcional), `ε` y paréntesis.
+## Demostración
 
-## Requisitos
+Supongamos, por contradicción, que $A$ es regular. Entonces existe una longitud de bombeo $P \geq 1$ tal que toda cadena de $A$ con longitud $\geq P$ puede escribirse como $S = xyz$ con:
 
-- Python 3.10+
-- [Graphviz](https://graphviz.org/download/) instalado y en el PATH (en Windows: `winget install graphviz` o el instalador oficial marcando "Add Graphviz to PATH")
-- Paquete de Python:
+1. $|xy| \leq P$
+2. $|y| \geq 1$
+3. $x y^i z \in A$ para todo $i \geq 0$
 
-```bash
-pip install -r requirements.txt
-```
+**Elección de la cadena.** Tomamos $S = 0^P 1 0^P 1$. Nótese que $S = yy$ con $y = 0^P 1$, por lo que $S \in A$, y $|S| = 2P + 2 \geq P$.
 
-## Ejecución
+**Descomposición.** Sea $S = xyz$ cualquier descomposición que cumpla (1) y (2). Como los primeros $P$ símbolos de $S$ son todos `0`, la condición $|xy| \leq P$ obliga a que $x$ y $y$ estén dentro del primer bloque de ceros:
 
-```bash
-python main.py              # usa expresiones.txt
-python main.py otro.txt     # o un archivo distinto
-```
+$$x = 0^a, \qquad y = 0^k \ (k \geq 1), \qquad z = 0^{P-a-k}\, 1\, 0^P 1$$
 
-Por cada expresión el programa abre la imagen del AFN y luego pide cadenas `w`:
+**Bombeo.** Tomamos $i = 2$:
 
-- Enter sin texto (o `ε`) prueba la cadena vacía
-- `:s` pasa a la siguiente expresión
+$$S' = x y^2 z = 0^{P+k}\, 1\, 0^P 1, \qquad |S'| = 2P + k + 2$$
 
-## Estructura del proyecto
+Veamos que $S' \notin A$:
 
-| Archivo | Descripción |
-|---|---|
-| `main.py` | Punto de entrada: lectura del archivo, flujo por expresión |
-| `arbol.py` | Tokenización, postfix (shunting yard) y árbol de sintaxis |
-| `thompson.py` | Algoritmo de Thompson (árbol → AFN) |
-| `simulacion.py` | Cerradura-ε, mover y simulación de cadenas |
-| `dibujo.py` | Dibujo del AFN con Graphviz |
-| `expresiones.txt` | Expresiones regulares de entrada |
-| `test_lab.py` | Pruebas automáticas de aceptación/rechazo |
+- **Caso $k$ impar:** $|S'| = 2P + k + 2$ es impar, y toda cadena de la forma $ww$ tiene longitud par. Por lo tanto $S' \notin A$.
+
+- **Caso $k$ par:** si $S' = ww$, entonces $|w| = P + \tfrac{k}{2} + 1$. Como $S'$ termina en `1`, la segunda mitad $w$ termina en `1`; para que la primera mitad sea igual, el símbolo en la posición $P + \tfrac{k}{2} + 1$ de $S'$ también debería ser `1`. Pero los únicos `1` de $S'$ están en las posiciones $P + k + 1$ y $2P + k + 2$. Igualando:
+
+  $$P + \tfrac{k}{2} + 1 = P + k + 1 \iff k = 0$$
+
+  lo cual contradice $|y| = k \geq 1$ (y la segunda posición es imposible porque $|w| < |S'|$). Por lo tanto $S' \notin A$.
+
+**Conclusión.** En todos los casos $x y^2 z \notin A$, lo que contradice la condición (3) del Lema de Bombeo. La suposición era falsa: **$A = \{ yy \mid y \in \{0,1\}^* \}$ no es regular**. $\blacksquare$
 
 ## Autor
 
-Denil José Parada
+Denil José Parada — 24761
