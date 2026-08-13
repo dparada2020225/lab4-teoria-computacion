@@ -4,7 +4,7 @@
 
 ## 🎥 Video (Ejercicio 1)
 
-▶️ **[Ver video de demostración](PEGAR_AQUI_EL_LINK_DE_YOUTUBE)**
+▶️ **[Ver video de demostración](https://youtu.be/ekEA17O_MJI)**
 
 ## Ejercicios
 
