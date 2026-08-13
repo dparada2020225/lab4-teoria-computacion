@@ -1,10 +1,10 @@
-# Laboratorio 4 — Teoría de la Computación
+# Ejercicio 1 — AFN por construcción de Thompson
 
-Construcción de un AFN a partir de una expresión regular mediante el **algoritmo de Thompson**, dibujo del autómata y simulación para reconocer cadenas.
+> Rama `ejercicio1` · [Volver a `main`](https://github.com/dparada2020225/lab4-teoria-computacion/tree/main) · [Ir a `ejercicio2`](https://github.com/dparada2020225/lab4-teoria-computacion/tree/ejercicio2)
 
-## 🎥 Video
+**Problema 1 (90%):** construir el AFN resultante de aplicar el algoritmo de Thompson al árbol de sintaxis de una expresión regular, mostrar su dibujo en pantalla y simular el AFN para reconocer cadenas.
 
-▶️ **[Ver video de demostración](PEGAR_AQUI_EL_LINK_DE_YOUTUBE)**
+El video de demostración está enlazado en el README de la rama [`main`](https://github.com/dparada2020225/lab4-teoria-computacion/tree/main).
 
 ## Descripción
 
@@ -53,4 +53,4 @@ Por cada expresión el programa abre la imagen del AFN y luego pide cadenas `w`:
 
 ## Autor
 
-Denil José Parada
+Denil José Parada — 24761
